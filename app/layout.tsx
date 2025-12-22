@@ -58,6 +58,46 @@ const passions_conflict = Passions_Conflict({
 export const metadata: Metadata = {
   title: "Just Write | Simple and minimalistic writing app",
   description: "Simple and minimalistic writing app",
+  keywords: [
+    "writing",
+    "blogging",
+    "journaling",
+    "notes",
+    "markdown",
+    "rich text",
+  ],
+  authors: [{ name: "Ankit" }],
+  metadataBase: new URL("https://justwritee.vercel.app"),
+  openGraph: {
+    title: "Just Write | Simple and minimalistic writing app",
+    description: "Simple and minimalistic writing app",
+    type: "website",
+    locale: "en",
+    siteName: "Just Write",
+    images: [
+      {
+        url: "https://justwritee.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Just Write | Simple and minimalistic writing app",
+      },
+    ],
+  },
+  twitter: {
+    title: "Just Write | Simple and minimalistic writing app",
+    description: "Simple and minimalistic writing app",
+    card: "summary_large_image",
+    site: "@justwrite",
+    creator: "@justwrite",
+    images: [
+      {
+        url: "https://justwritee.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Just Write | Simple and minimalistic writing app",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
