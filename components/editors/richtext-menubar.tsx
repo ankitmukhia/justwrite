@@ -137,8 +137,7 @@ export const RichTextMenuBar = ({
 
   return (
     <ButtonGroup className="w-full">
-      <ButtonGroup className="hidden sm:flex">
-        {/* ... (Undo/Redo buttons remain unchanged) ... */}
+      <ButtonGroup>
         <Button
           variant="ghost"
           size="icon-lg"
@@ -207,7 +206,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading1 ? activeStyle : "",
+                  editorState.isHeading1 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 1 }).run()
@@ -222,7 +221,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading2 ? activeStyle : "",
+                  editorState.isHeading2 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 2 }).run()
@@ -236,7 +235,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading3 ? activeStyle : "",
+                  editorState.isHeading3 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 3 }).run()
@@ -250,7 +249,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading4 ? activeStyle : "",
+                  editorState.isHeading4 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 4 }).run()
@@ -264,7 +263,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading5 ? activeStyle : "",
+                  editorState.isHeading5 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 5 }).run()
@@ -278,7 +277,7 @@ export const RichTextMenuBar = ({
                 variant="ghost"
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isHeading6 ? activeStyle : "",
+                  editorState.isHeading6 ? activeStyle : ""
                 )}
                 onClick={() =>
                   editor.chain().focus().toggleHeading({ level: 6 }).run()
@@ -316,7 +315,7 @@ export const RichTextMenuBar = ({
                 onClick={() => editor.chain().focus().toggleBulletList().run()}
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isBulletList && activeStyle,
+                  editorState.isBulletList && activeStyle
                 )}
               >
                 <RiListUnordered className="size-5" /> Bullet List
@@ -329,7 +328,7 @@ export const RichTextMenuBar = ({
                 onClick={() => editor.chain().focus().toggleOrderedList().run()}
                 className={cn(
                   "w-full h-10 px-3 justify-start",
-                  editorState.isOrderedList ? activeStyle : "",
+                  editorState.isOrderedList ? activeStyle : ""
                 )}
               >
                 <RiListOrdered2 className="size-5" /> Ordered List
@@ -587,7 +586,7 @@ export const RichTextMenuBar = ({
                       key={tag}
                       className={cn(
                         "w-fit px-3 py-1.5 bg-background text-foreground hover:bg-muted cursor-pointer rounded-full text-sm flex items-center gap-1 border border-border transition-colors",
-                        !isDefault && "pr-1.5",
+                        !isDefault && "pr-1.5"
                       )}
                       onClick={() => updateTags(tag)}
                     >

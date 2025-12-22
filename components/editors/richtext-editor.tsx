@@ -12,6 +12,13 @@ import { cn } from "@/lib/utils";
 import { useJustWriteDocsStore, Docs } from "@/stores/justwrite-docs-store";
 import { useEffect, useState, useRef } from "react";
 import { AskAI } from "@/components/ask-ai";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { RiMenuLine } from "@remixicon/react";
 
 export const RichTextEditor = ({ initialDoc }: { initialDoc?: Docs }) => {
   const updateDoc = useJustWriteDocsStore.use.updateDoc();
@@ -117,7 +124,7 @@ export const RichTextEditor = ({ initialDoc }: { initialDoc?: Docs }) => {
   // Subscribe to store to detect external deletions (Reset Logic)
   // We place this logic AFTER useEditor to have access to the editor instance
   const currentDoc = useJustWriteDocsStore((state) =>
-    currentId ? state.docs.find((d) => d.id === currentId) : undefined,
+    currentId ? state.docs.find((d) => d.id === currentId) : undefined
   );
 
   useEffect(() => {
@@ -198,12 +205,34 @@ export const RichTextEditor = ({ initialDoc }: { initialDoc?: Docs }) => {
           className="focus:outline-none placeholder:text-muted-foreground/70 resize-none min-h-fit max-h-full field-sizing-content"
         />
 
+        {/* Mobile/Tablet: Popover with menu */}
+        <div className="fixed bottom-2 left-2 z-50 lg:hidden">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-10 rounded-full shadow-lg bg-background"
+              >
+                <RiMenuLine className="size-4" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              className="w-auto p-2 max-w-[96vw] overflow-x-auto"
+              align="start"
+              side="top"
+            >
+              <RichTextMenuBar editor={editor} tags={tags} setTags={setTags} />
+            </PopoverContent>
+          </Popover>
+        </div>
+
         <div
           className={cn(
-            "fixed bottom-2 z-50 flex transition-[left] duration-200 ease-linear",
+            "fixed bottom-2 z-50 hidden lg:flex transition-[left] duration-200 ease-linear",
             open
               ? "left-[calc(var(--sidebar-width)+8px)]"
-              : "left-[calc(var(--sidebar-width-icon)-34px)]",
+              : "left-[calc(var(--sidebar-width-icon)-34px)]"
           )}
         >
           <RichTextMenuBar editor={editor} tags={tags} setTags={setTags} />
