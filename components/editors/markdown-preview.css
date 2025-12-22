@@ -1,0 +1,13 @@
+.markdown-body {
+  background-color: transparent;
+}
+.markdown-body pre,
+.markdown-body code {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.markdown-body pre.shiki {
+  padding: 10 !important;
+  margin: 0 !important;
+}

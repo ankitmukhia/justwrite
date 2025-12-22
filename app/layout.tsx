@@ -1,15 +1,58 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Inter,
+  Cormorant_Garamond,
+  Instrument_Serif,
+  Gentium_Plus,
+  Caveat,
+  Ms_Madi,
+  Passions_Conflict,
+} from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeScript } from "@/components/theme-script";
 import "./globals.css";
+import { Toaster } from "sonner";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorant_garamond = Cormorant_Garamond({
+  variable: "--font-cormorant-garamond",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const instrument_serif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const gentium_plus = Gentium_Plus({
+  variable: "--font-gentium-plus",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const ms_madi = Ms_Madi({
+  variable: "--font-ms-madi",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const passions_conflict = Passions_Conflict({
+  variable: "--font-passions-conflict",
+  subsets: ["latin"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -23,11 +66,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`
+          ${inter.variable} 
+          ${cormorant_garamond.variable} 
+          ${instrument_serif.variable}
+          ${gentium_plus.variable} 
+          ${caveat.variable} 
+          ${ms_madi.variable} 
+          ${passions_conflict.variable} 
+          antialiased
+        `}
       >
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
+        <Toaster />
       </body>
     </html>
   );

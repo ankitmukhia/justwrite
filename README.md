@@ -1,6 +1,8 @@
-## Just Write
+**_Just Write_**
 
-- Simple and minimalistic writing app
-- Powered by AI
-- Paper Design
-- Template based writing
+<ul>
+  <li>Simple and minimalistic writing app.</li>
+  <li>Powered by ai.</li>
+  <li>Paper Design.</li>
+  <li>Template based writing.</li>
+</ul>
